@@ -24,8 +24,14 @@ provider "azurerm" {
 ## Section to provide a random Azure region for the resource group
 # This allows us to randomize the region for the resource group.
 module "regions" {
-  source  = "Azure/regions/azurerm"
-  version = "0.8.2"
+  source  = "Azure/avm-utl-regions/azurerm"
+  version = "0.15.0"
+
+  location               = "westeurope"
+  enable_telemetry       = false
+  is_recommended         = true
+  region_name_regex      = "^indonesiacentral$"
+  region_name_regex_mode = "not_match"
 }
 
 # example allows us to randomize the region for the resource group.
