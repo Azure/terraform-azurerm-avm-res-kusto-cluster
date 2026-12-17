@@ -49,9 +49,11 @@ module "regions" {
   source  = "Azure/avm-utl-regions/azurerm"
   version = "0.15.0"
 
-  location         = "westeurope"
-  enable_telemetry = false
-  is_recommended   = true
+  location               = "westeurope"
+  enable_telemetry       = false
+  is_recommended         = true
+  region_name_regex      = "^indonesiacentral$"
+  region_name_regex_mode = "not_match"
 }
 
 # example allows us to randomize the region for the resource group.
